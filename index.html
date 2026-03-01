@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Text Diff</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Text Diff</h1>
+    <select id="lang-select">
+      <option value="auto">Auto-detect</option>
+      <option value="none">Plain text</option>
+      <option value="javascript">JavaScript</option>
+      <option value="typescript">TypeScript</option>
+      <option value="python">Python</option>
+      <option value="java">Java</option>
+      <option value="c">C</option>
+      <option value="cpp">C++</option>
+      <option value="csharp">C#</option>
+      <option value="go">Go</option>
+      <option value="rust">Rust</option>
+      <option value="ruby">Ruby</option>
+      <option value="php">PHP</option>
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="json">JSON</option>
+      <option value="yaml">YAML</option>
+      <option value="bash">Bash</option>
+      <option value="sql">SQL</option>
+      <option value="markdown">Markdown</option>
+    </select>
+  </header>
+
+  <main>
+    <div class="panel" id="panel-left">
+      <div class="panel-label">Original</div>
+      <div class="editor-wrapper">
+        <div class="line-numbers" id="line-numbers-left"></div>
+        <div class="mirror" id="mirror-left"></div>
+        <textarea id="textarea-left" spellcheck="false" placeholder="Paste original text here…"></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="panel" id="panel-right">
+      <div class="panel-label">Modified</div>
+      <div class="editor-wrapper">
+        <div class="line-numbers" id="line-numbers-right"></div>
+        <div class="mirror" id="mirror-right"></div>
+        <textarea id="textarea-right" spellcheck="false" placeholder="Paste modified text here…"></textarea>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
