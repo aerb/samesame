@@ -1,4 +1,4 @@
-import { diffWords, diffLines, type Change } from 'diff';
+import { diffWordsWithSpace, diffLines, type Change } from 'diff';
 
 export function escapeHtml(text: string): string {
   return text
@@ -102,7 +102,7 @@ export function buildMirrorHtml(
       const nextPart = lineParts[i + 1];
 
       if (nextPart?.added) {
-        const wordParts = diffWords(part.value, nextPart.value);
+        const wordParts = diffWordsWithSpace(part.value, nextPart.value);
         html += renderModifiedBlock(wordParts, side);
         lineIdx += side === 'left' ? lineCount(part.value) : lineCount(nextPart.value);
         i++;
